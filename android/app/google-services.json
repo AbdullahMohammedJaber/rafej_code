@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "221997216045",
+    "project_id": "rfeejproject",
+    "storage_bucket": "rfeejproject.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:221997216045:android:dc54c97634446ff12663a4",
+        "android_client_info": {
+          "package_name": "com.onpoint.rafeg"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCNBwX_4dyDByhWIG9U3gUYHQca-QSgr4g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

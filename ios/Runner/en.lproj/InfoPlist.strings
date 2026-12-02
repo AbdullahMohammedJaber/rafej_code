@@ -1,0 +1,6 @@
+/* Permission texts shown by iOS when the device language is English. */
+"NSPhotoLibraryUsageDescription" = "Rafeg needs access to your photos to upload your business logo, branch, service and ad images.";
+"NSCameraUsageDescription" = "Rafeg needs camera access to take photos of your business, branches, services and ads.";
+"NSLocationWhenInUseUsageDescription" = "Rafeg uses your location to set your branch's position, and to send a driver's position while available for deliveries.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Rafeg keeps sending your position while you are available for deliveries, also when the app is in the background, so delivery offers reach you.";
+"NSLocationAlwaysUsageDescription" = "Rafeg keeps sending your position while you are available for deliveries, also when the app is in the background, so delivery offers reach you.";

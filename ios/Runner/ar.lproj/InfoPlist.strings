@@ -1,0 +1,6 @@
+/* Permission texts shown by iOS when the device language is Arabic. */
+"NSPhotoLibraryUsageDescription" = "يحتاج رفيج إلى الوصول لصورك لرفع شعار نشاطك وصور الفروع والخدمات والإعلانات.";
+"NSCameraUsageDescription" = "يحتاج رفيج إلى الكاميرا لالتقاط صور نشاطك وفروعك وخدماتك وإعلاناتك.";
+"NSLocationWhenInUseUsageDescription" = "يستخدم رفيج موقعك لتحديد مكان فرعك، ولإرسال موقع السائق أثناء توفّره للتوصيل.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "يواصل رفيج إرسال موقعك أثناء توفّرك للتوصيل حتى عندما يكون التطبيق في الخلفية، لتصلك عروض التوصيل.";
+"NSLocationAlwaysUsageDescription" = "يواصل رفيج إرسال موقعك أثناء توفّرك للتوصيل حتى عندما يكون التطبيق في الخلفية، لتصلك عروض التوصيل.";

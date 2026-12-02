@@ -1,0 +1,1300 @@
+{
+  "app_name": "Rafeg",
+  "general": {
+    "error": "An error occurred",
+    "retry": "Retry",
+    "no_internet": "No internet connection",
+    "coming_soon": "Coming soon",
+    "too_many_requests": "Too many requests, wait a moment and try again"
+  },
+  "toast": {
+    "success": "Success",
+    "error": "Error",
+    "warning": "Warning",
+    "info": "Info"
+  },
+  "auth": {
+    "brand": "Rafeg",
+    "tagline": "Integrated Services Platform",
+    "switch_language": "العربية",
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to continue",
+      "phone": "Mobile number",
+      "phone_hint": "xxxxxxxx",
+      "email": "Email",
+      "email_hint": "example@email.com",
+      "password": "Password",
+      "forgot_password": "Forgot password?",
+      "submit": "Sign in",
+      "no_account": "Don't have an account?",
+      "register": "Register as a service provider"
+    },
+    "forgot": {
+      "title": "Forgot password?",
+      "subtitle": "Enter your registered mobile number and we will send you a verification code on WhatsApp to reset your password.",
+      "submit": "Send verification code",
+      "back_to_login": "Back to sign in"
+    },
+    "otp": {
+      "title": "Verify code",
+      "sent_to": "We sent a 4-digit code on WhatsApp to",
+      "resend_in": "Resend in ",
+      "resend": "Resend code",
+      "submit": "Verify"
+    },
+    "reset": {
+      "title": "New password",
+      "subtitle": "Enter the new password for your account.",
+      "new_password": "New password",
+      "confirm_password": "Confirm password",
+      "submit": "Save password",
+      "done": "Password changed, please sign in"
+    },
+    "change_password": {
+      "title": "Change password",
+      "subtitle_forced": "To protect your account, change your temporary password before you continue.",
+      "subtitle": "Enter your current password, then the new one.",
+      "current_password": "Current password",
+      "new_password": "New password",
+      "confirm_password": "Confirm password",
+      "submit": "Save password",
+      "done": "Password changed"
+    },
+    "register": {
+      "phone_title": "Service provider sign-up",
+      "phone_subtitle": "Enter your mobile number and we will send you a verification code on WhatsApp to start registering your business.",
+      "have_account": "Have an account? Sign in",
+      "form_title": "Business details",
+      "form_subtitle": "Complete your business details. The admin will review your request before activating it.",
+      "owner_section": "Business owner",
+      "owner_name": "Full name",
+      "owner_name_hint": "The owner's name",
+      "business_section": "Business",
+      "name_ar": "Business name in Arabic",
+      "name_ar_hint": "e.g. صالون الأناقة",
+      "name_en": "Business name in English",
+      "name_en_hint": "e.g. Elegance Salon",
+      "categories": "Business categories",
+      "contact_phone": "Contact number",
+      "logo": "Logo",
+      "documents_section": "Documents",
+      "license_number": "Commercial license number",
+      "license_number_hint": "License number",
+      "license_file": "Commercial license photo",
+      "civil_id_file": "Civil ID photo",
+      "image_hint": "Take a photo or pick one from the gallery",
+      "password_section": "Password",
+      "submit": "Send request",
+      "submitted_title": "Your request is under review",
+      "submitted_body": "We received your business registration. The admin will review it and you will be notified once it is approved.",
+      "refresh_status": "Refresh status",
+      "status": {
+        "PendingReview": "Your request is still under review",
+        "Rejected": "Your business registration was rejected",
+        "Suspended": "Your business is currently suspended"
+      },
+      "rejected_title": "Registration rejected",
+      "rejected_body": "Check the reason, then edit your request and send it for review again.",
+      "resubmit": {
+        "open": "Edit and resubmit",
+        "title": "Edit registration",
+        "reason": "Rejection reason",
+        "logo": "Business logo",
+        "keep_file": "Tap to replace the file (leave it to keep the current one)",
+        "name_ar": "Business name (Arabic)",
+        "name_ar_hint": "اسم النشاط",
+        "name_en": "Business name (English)",
+        "name_en_hint": "Business name",
+        "description_ar": "Description (Arabic)",
+        "description_ar_hint": "نبذة عن النشاط",
+        "description_en": "Description (English)",
+        "description_en_hint": "About the business",
+        "contact_phone": "Contact number",
+        "categories": "Categories",
+        "license_number": "Commercial license number",
+        "license_number_hint": "License number",
+        "license_file": "Commercial license image",
+        "civil_id": "Owner's civil ID image",
+        "instagram": "Instagram link",
+        "instagram_hint": "https://instagram.com/...",
+        "website": "Website",
+        "website_hint": "https://...",
+        "save": "Resubmit for review",
+        "saved": "Your request was sent for review"
+      }
+    },
+    "role": {
+      "provider": {
+        "title": "Service provider"
+      },
+      "delivery": {
+        "title": "Delivery drivers"
+      }
+    },
+    "unavailable": {
+      "title": "Your account's interface is coming soon",
+      "body": "This type of account isn't available in the app yet. We'll let you know as soon as it is.",
+      "web_title": "This account uses the web dashboard",
+      "web_body": "This app is for drivers and service providers only. Use the web dashboard to manage your account."
+    },
+    "validation": {
+      "phone": "Enter your mobile number",
+      "phone_length": "The mobile number must be {} digits",
+      "phone_leading_zero": "The mobile number can't start with 0",
+      "password": "Enter your password",
+      "otp": "Enter the 6-digit code",
+      "password_mismatch": "Passwords do not match",
+      "confirm_password": "Re-enter your password",
+      "current_password": "Enter your current password",
+      "required": "This field is required",
+      "image_required": "Attach the photo"
+    },
+    "suspended": {
+      "title": "Your business is suspended",
+      "body": "Your business was suspended by the platform. Contact support for more information."
+    }
+  },
+  "dashboard": {
+    "currency": "{} KWD",
+    "currency_symbol": "KWD",
+    "currency_name": "Kuwaiti Dinar",
+    "time_ago": {
+      "short": {
+        "minutes": "{}m ago",
+        "hours": "{}h ago"
+      },
+      "long": {
+        "minutes": "{} minutes ago",
+        "hours": "{} hours ago"
+      }
+    },
+    "tabs": {
+      "home": "Home",
+      "reports": "Reports",
+      "more": "More",
+      "bookings": "Bookings",
+      "profile": "Profile"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "home": {
+      "greeting": "Good morning 👋",
+      "today_bookings": "Today's bookings",
+      "quick_actions": "Quick actions",
+      "bookings": "Bookings",
+      "view_all": "View all",
+      "month_income": "This month's income",
+      "month_completed": "{} completed bookings",
+      "pending_today": "Awaiting confirmation",
+      "month_no_show": "No-shows this month",
+      "services": "Services",
+      "today_schedule": "Today's bookings",
+      "no_bookings_today": "No bookings today",
+      "plan_ends": "Ends on {}",
+      "no_plan_staff": "Nothing can be added until the business owner picks a plan."
+    },
+    "reports": {
+      "title": "Reports & analytics",
+      "periods": {
+        "week": "7 days",
+        "month": "30 days",
+        "today": "Today",
+        "thisMonth": "This month"
+      },
+      "income": "Income from completed bookings",
+      "total_bookings": "Total bookings",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "no_show": "No-show",
+      "distribution": "Bookings breakdown",
+      "peak": "Peak time",
+      "top_services": "Services",
+      "top_providers": "Service providers",
+      "bookings_count": {
+        "zero": "No bookings",
+        "one": "1 booking",
+        "two": "2 bookings",
+        "few": "{} bookings",
+        "other": "{} bookings"
+      },
+      "average": "Average booking",
+      "by_day": "Bookings by day",
+      "by_hour": "Bookings by hour",
+      "by_weekday": "Bookings by weekday",
+      "branches": "Branches",
+      "hours": "{} h",
+      "services_count": {
+        "zero": "No services",
+        "one": "1 service",
+        "two": "2 services",
+        "few": "{} services",
+        "other": "{} services"
+      }
+    },
+    "more": {
+      "title": "Profile",
+      "account": "Account",
+      "settings": "Settings",
+      "personal_info": "Personal information",
+      "employees": "Employees",
+      "branches": "Branches",
+      "notification_settings": "Notification settings",
+      "password": "Password",
+      "terms": "Terms & conditions",
+      "support": "Help & support",
+      "logout": "Log out",
+      "logout_confirm": "Do you want to log out of your account?"
+    },
+    "form": {
+      "optional": "(optional)",
+      "cancel": "Cancel",
+      "camera": "Take a photo",
+      "gallery": "Pick from gallery"
+    },
+    "branches": {
+      "title": "Branches",
+      "orders_today": {
+        "zero": "No orders today",
+        "one": "1 order today",
+        "two": "{} orders today",
+        "few": "{} orders today",
+        "other": "{} orders today"
+      },
+      "add_title": "Add",
+      "add_branch": "New branch",
+      "add_closure": "Temporary closure",
+      "empty": "No branches yet. Add one with the + button.",
+      "open": "Open",
+      "closed": "Closed",
+      "open_now": "Open now",
+      "status_saved": "Branch status updated",
+      "hours": "Hours",
+      "delete": "Delete",
+      "delete_title": "Delete branch",
+      "delete_confirm": "Delete the \"{name}\" branch? A branch with linked employees can't be deleted.",
+      "deleted": "Branch deleted",
+      "closures": "Temporary closures",
+      "unreadable": "The branch's current data couldn't be read, so editing is off for now to avoid erasing it."
+    },
+    "branch_form": {
+      "title_add": "New branch",
+      "title_edit": "Edit branch",
+      "name_ar": "Branch name (Arabic)",
+      "name_ar_hint": "اسم الفرع",
+      "name_en": "Branch name (English)",
+      "name_en_hint": "Enter the branch name in English",
+      "governorate": "Governorate",
+      "governorate_hint": "Choose a governorate",
+      "governorate_first": "Choose the governorate first",
+      "areas_loading": "Loading areas...",
+      "areas_failed": "Couldn't load the areas, tap to retry",
+      "area": "Area",
+      "area_hint": "Choose an area",
+      "block": "Block",
+      "block_hint": "Block number",
+      "street": "Street",
+      "street_hint": "Street name or number",
+      "avenue": "Avenue",
+      "avenue_hint": "Avenue number",
+      "building": "Building",
+      "building_hint": "Building number",
+      "address_notes": "Address notes",
+      "address_notes_hint": "Anything that helps reach the branch...",
+      "location": "Branch location",
+      "location_hint": "Set the location on the map",
+      "location_set": "Location set ({lat}, {lng}) — tap to adjust",
+      "location_off": "Location services are off. Turn them on and try again",
+      "location_denied": "Allow location access to set the branch location",
+      "phone": "Phone number",
+      "save": "Save branch",
+      "saved": "Branch saved",
+      "hours_later": "Branch created. It stays closed until its working hours are added.",
+      "location_failed": "Couldn't get your current location; set it on the map",
+      "map_title": "Branch location",
+      "map_hint": "Move the map or tap a spot to put the pin on the branch",
+      "map_confirm": "Confirm location"
+    },
+    "working_hours": {
+      "title": "Working hours",
+      "note": "Times are in Kuwait time. A day with no periods is closed; up to 3 periods a day.",
+      "closed": "Closed",
+      "add_period": "Add period",
+      "open": "Opens",
+      "close": "Closes",
+      "next_day": "Runs into the next day",
+      "save": "Save working hours",
+      "saved": "Working hours saved",
+      "days": {
+        "saturday": "Saturday",
+        "sunday": "Sunday",
+        "monday": "Monday",
+        "tuesday": "Tuesday",
+        "wednesday": "Wednesday",
+        "thursday": "Thursday",
+        "friday": "Friday"
+      },
+      "new_branch": "A new branch stays closed to customers until you save its working hours.",
+      "hours_unknown": "The current working hours couldn't be read. Saving replaces the whole week, so fill in every day."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "empty": "No notifications",
+      "mark_all_read": "Mark all as read",
+      "mandatory": "Mandatory",
+      "channels": {
+        "InApp": "In the app",
+        "Push": "Push notifications",
+        "WhatsApp": "WhatsApp"
+      }
+    },
+    "employees": {
+      "title": "Employees"
+    },
+    "terms": {
+      "title": "Terms & conditions",
+      "updated": "Last updated: January 1, 2025",
+      "sections": {
+        "intro": {
+          "title": "Introduction",
+          "body": "Welcome to our platform. By using it you agree to these terms and conditions. Please read them carefully before using the services."
+        },
+        "services": {
+          "title": "Services",
+          "body": "The platform lets advertisers publish, manage and track ads and promotions, under the available packages and publishing policies."
+        },
+        "account": {
+          "title": "Your account",
+          "body": "You are responsible for keeping your sign-in details private and for all activity on your account. The information you provide must be accurate and up to date."
+        },
+        "privacy": {
+          "title": "Privacy & data protection",
+          "body": "We protect your personal data and use it only to provide and improve the services. We don't share it with third parties except as the law requires."
+        },
+        "payments": {
+          "title": "Payments",
+          "body": "Ad package fees are paid in advance through the available payment methods and are not refunded once an ad starts running, except as the refund policy allows."
+        },
+        "disclaimer": {
+          "title": "Disclaimer",
+          "body": "Advertisers are responsible for the accuracy of their ads and offers. The platform is not liable for any damage resulting from relying on that content."
+        },
+        "changes": {
+          "title": "Changes to these terms",
+          "body": "We may change these terms at any time and will notify you of significant changes. Continuing to use the platform means you accept the updated terms."
+        }
+      }
+    },
+    "support": {
+      "title": "Help & support",
+      "how_can_we_help": "How can we help?",
+      "faq": "FAQ",
+      "contact_support": "Contact support",
+      "contact_info": "Contact information",
+      "call_us": "Call us",
+      "email_us": "Email us",
+      "copied": "Copied"
+    },
+    "actions": {
+      "edit": "Edit"
+    },
+    "bookings": {
+      "title": "Bookings",
+      "search": "Search by booking number or customer phone...",
+      "empty": "No matching bookings",
+      "filters": {
+        "today": "Today",
+        "week": "This week",
+        "pending": "Awaiting confirmation",
+        "all": "All"
+      },
+      "status": {
+        "pendingPayment": "Awaiting payment",
+        "pendingConfirmation": "Awaiting confirmation",
+        "confirmed": "Confirmed",
+        "completed": "Completed",
+        "noShow": "No-show",
+        "cancelledByCustomer": "Cancelled by customer",
+        "cancelledByBusiness": "Cancelled by business",
+        "rejected": "Rejected",
+        "expired": "Expired"
+      },
+      "hold_over": "Expired",
+      "customer": "Customer",
+      "phone": "Mobile",
+      "service": "Service",
+      "staff": "Service provider",
+      "when": "Appointment",
+      "due_at_venue": "Paid at the shop",
+      "address": "Address",
+      "notes": "Notes",
+      "actions": {
+        "confirm": "Confirm",
+        "reject": "Reject",
+        "cancel": "Cancel booking",
+        "complete": "Done",
+        "no_show": "No-show"
+      },
+      "done": {
+        "confirm": "Booking confirmed",
+        "reject": "Booking rejected",
+        "cancel": "Booking cancelled",
+        "complete": "Booking marked as done",
+        "noShow": "Marked as no-show"
+      },
+      "all_providers": "All providers"
+    },
+    "closure_form": {
+      "title": "Temporary closure",
+      "all_branches": "This closure applies to all branches.",
+      "start": "From",
+      "end": "To",
+      "pick": "Pick a date and time",
+      "pick_times": "Pick the closure start and end",
+      "reason_ar": "Reason (Arabic)",
+      "reason_ar_hint": "مثلاً: عطلة العيد",
+      "reason_en": "Reason (English)",
+      "reason_en_hint": "e.g. Eid holiday",
+      "save": "Save closure",
+      "saved": "Closure saved",
+      "branch": "Branch",
+      "every_branch": "All branches"
+    },
+    "closures": {
+      "title": "Temporary closures",
+      "empty": "No current or upcoming closures",
+      "include_past": "Show past closures",
+      "delete": "Delete",
+      "delete_title": "Delete closure",
+      "delete_confirm": "Delete this closure? The branch goes back to its usual hours.",
+      "deleted": "Closure deleted"
+    }
+  },
+  "provider": {
+    "services": {
+      "title": "Services",
+      "empty": "No services yet. Add one with the + button.",
+      "screen_title": "Business management",
+      "status": {
+        "active": "Active",
+        "pending": "Pending",
+        "inactive": "Inactive"
+      },
+      "add_title": "Add",
+      "add_service": "New service",
+      "add_category": "New category",
+      "add_provider": "Service provider",
+      "visible": "Visible",
+      "hidden": "Hidden",
+      "show": "Visible to customers",
+      "status_saved": "Service visibility updated",
+      "delete": "Delete",
+      "delete_title": "Delete service",
+      "delete_confirm": "Delete the \"{name}\" service? It can't be deleted while it's in an active offer.",
+      "deleted": "Service deleted",
+      "manage_categories": "Manage categories",
+      "unreadable": "The service's current data couldn't be read, so editing is off for now."
+    },
+    "service_form": {
+      "title_add": "Add service",
+      "title_edit": "Edit service",
+      "name_ar": "Service name (Arabic)",
+      "name_ar_hint": "اسم الخدمة",
+      "name_en": "Service name (English)",
+      "name_en_hint": "Enter the service name in English",
+      "description_ar": "Description (Arabic)",
+      "description_ar_hint": "وصف الخدمة",
+      "description_en": "Description (English)",
+      "description_en_hint": "Describe what this service offers",
+      "price": "Service price",
+      "duration": "Duration",
+      "duration_hint": "e.g. 30",
+      "minutes": "min",
+      "staff_selection": "Customer picks the employee",
+      "staff_selection_note": "When on, the customer chooses who provides the service when booking.",
+      "save": "Save service",
+      "saved": "Service saved",
+      "images": "Service images",
+      "main_image": "Main",
+      "images_later": "The images weren't uploaded; add them when editing the service.",
+      "images_failed": "Couldn't upload the images.",
+      "option_groups": "Service options",
+      "option_groups_note": "e.g. Hair length (short / medium / long) with an extra price per option.",
+      "add_option_group": "Add option group",
+      "section_basic": "Basic info",
+      "section_description": "Description",
+      "section_price": "Price and duration",
+      "section_booking": "Booking",
+      "section_extras": "Images and options",
+      "category": "Category",
+      "no_categories": "No categories yet. Every service belongs to a category, so add one first.",
+      "add_category": "Add category",
+      "duration_note": "From 5 to 1440 minutes (24 hours)."
+    },
+    "option_group": {
+      "title_add": "Option group",
+      "title_edit": "Edit option group",
+      "name_ar": "Group name (Arabic)",
+      "name_ar_hint": "مثلاً: طول الشعر",
+      "name_en": "Group name (English)",
+      "name_en_hint": "e.g. Hair length",
+      "min": "Minimum to pick",
+      "max": "Maximum to pick",
+      "min_note": "A minimum of 0 makes the choice optional for the customer.",
+      "options": "Options",
+      "option_ar": "اسم الخيار",
+      "option_en": "Option name (English)",
+      "extra_price": "Extra price",
+      "default": "Selected by default",
+      "add_option": "Add option",
+      "save": "Save group",
+      "summary_optional": "Optional, up to {max}",
+      "summary_required": "Required, {min} to {max}"
+    },
+    "category_form": {
+      "title": "New category",
+      "image": "Category image",
+      "image_hint": "Tap to add an image",
+      "name_ar": "Category name (Arabic)",
+      "name_ar_hint": "مثلاً: العناية بالشعر",
+      "name_en": "Category name (English)",
+      "name_en_hint": "e.g. Hair care",
+      "save": "Save category",
+      "saved": "Category saved",
+      "title_edit": "Edit category",
+      "title_sub": "Sub-category of {}"
+    },
+    "offers": {
+      "title": "Offers",
+      "empty": "No offers in this period",
+      "periods": {
+        "running": "Running",
+        "upcoming": "Upcoming",
+        "ended": "Ended"
+      },
+      "delete": "Delete",
+      "delete_title": "Delete offer",
+      "delete_confirm": "Delete the offer \"{name}\"?",
+      "deleted": "Offer deleted",
+      "status_saved": "Offer status updated",
+      "unreadable": "The offer's current data couldn't be read, so editing is off for now."
+    },
+    "offer_form": {
+      "title": "New offer",
+      "type": "Offer type",
+      "types": {
+        "itemDiscount": "Service discount",
+        "fixedPrice": "Fixed price",
+        "bookingDiscount": "Booking discount"
+      },
+      "types_note": {
+        "itemDiscount": "A percentage or amount off selected services.",
+        "fixedPrice": "A fixed special price for selected services during the offer.",
+        "bookingDiscount": "A discount on the whole booking."
+      },
+      "image": "Offer image",
+      "image_hint": "Tap to add an image",
+      "image_later": "The image wasn't uploaded; add it when editing the offer.",
+      "image_failed": "Couldn't upload the image.",
+      "name_ar": "Offer name (Arabic)",
+      "name_ar_hint": "مثلاً: خصم نهاية الأسبوع",
+      "name_en": "Offer name (English)",
+      "name_en_hint": "e.g. Weekend discount",
+      "description_ar": "Description (Arabic)",
+      "description_ar_hint": "تفاصيل العرض",
+      "description_en": "Description (English)",
+      "description_en_hint": "Offer details",
+      "discount_type": "Discount type",
+      "discount_types": {
+        "percentage": "Percentage",
+        "fixedAmount": "Fixed amount"
+      },
+      "discount_value": "Discount value",
+      "fixed_price": "Special price",
+      "max_discount": "Maximum discount",
+      "min_booking": "Minimum booking amount",
+      "section_type": "Offer type",
+      "section_basic": "Basic info",
+      "section_value": "Offer value",
+      "section_scope": "What it covers",
+      "section_period": "Offer period",
+      "section_limits": "Use limits",
+      "max_discount_note": "A cap on the discount amount for a percentage discount. Empty = no cap.",
+      "applies_to": "Applies to",
+      "target_modes": {
+        "services": "Selected services",
+        "categories": "Whole categories"
+      },
+      "services": "Included services",
+      "categories": "Included categories",
+      "no_services": "No services yet. Add a service first.",
+      "no_categories": "No categories yet.",
+      "branches": "Branches",
+      "branches_note": "None selected = the offer covers every branch.",
+      "no_branches": "No branches yet.",
+      "daily_hours": "Daily offer hours",
+      "daily_hours_note": "No time = all day.",
+      "clear_hours": "Clear time",
+      "limits_note": "Up to 1000 per customer and 1,000,000 in total. Empty = unlimited.",
+      "start": "Starts",
+      "end": "Ends",
+      "pick_date": "Pick a date and time",
+      "pick_dates": "Pick the offer start and end",
+      "pick_target": "Pick at least one service (or category) the offer applies to",
+      "days": "Offer days",
+      "days_note": "None selected = every day",
+      "daily_start": "From",
+      "daily_end": "To",
+      "uses_per_customer": "Uses per customer",
+      "total_uses": "Total uses",
+      "unlimited": "Unlimited",
+      "save": "Save offer",
+      "saved": "Offer saved",
+      "title_edit": "Edit offer"
+    },
+    "booking_settings": {
+      "title": "Booking settings",
+      "minutes": "min",
+      "days": "days",
+      "interval": "Time between slots",
+      "interval_note": "5 to 120 minutes, in steps of 5.",
+      "notice": "Minimum notice",
+      "notice_note": "The least time between booking and appointment (up to a week).",
+      "advance": "Furthest bookable day",
+      "advance_note": "How many days ahead customers can book (1 to 365).",
+      "auto_confirm": "Auto-confirm",
+      "auto_confirm_note": "When on, bookings are confirmed at once; otherwise they wait for you.",
+      "timeout": "Confirmation time limit",
+      "timeout_note": "An unconfirmed booking expires after it (5 to 1440 minutes).",
+      "multiple": "Several services per booking",
+      "multiple_note": "Lets customers book more than one service at once.",
+      "save": "Save settings",
+      "saved": "Booking settings saved"
+    },
+    "service_settings": {
+      "title": "Service booking settings",
+      "location": "Where the service is given",
+      "locations": {
+        "atBusiness": "At the shop",
+        "atCustomer": "At the customer's home",
+        "both": "Both"
+      },
+      "home_fee": "Home service fee",
+      "home_fee_hint": "0 = free",
+      "distance": "Max distance from the branch",
+      "km": "km",
+      "buffer": "Break after the service",
+      "save": "Save",
+      "saved": "Service settings saved",
+      "no_staff": "This service can't be booked yet: it needs at least one active service provider who gives it and has working hours in the branch."
+    },
+    "booking_actions": {
+      "reject": "Reject booking",
+      "cancel": "Cancel booking",
+      "reason_note": "The customer will receive the reason.",
+      "reason_hint": "Write the reason...",
+      "send": "Send"
+    },
+    "employees_add": {
+      "title": "Add",
+      "team": "Employee (app account)",
+      "provider": "Service provider (booked by customers)"
+    },
+    "staff_roles": {
+      "owner": "Owner",
+      "generalManager": "General manager",
+      "branchManager": "Branch manager",
+      "accountant": "Accountant",
+      "orderStaff": "Orders staff",
+      "receptionist": "Bookings staff",
+      "dispatcher": "Dispatcher"
+    },
+    "team_form": {
+      "title": "New employee",
+      "name": "Full name",
+      "name_hint": "Employee name",
+      "phone": "Mobile number",
+      "role": "Role",
+      "branch": "Branch",
+      "no_branches": "No branches yet. Add a branch first to assign an employee to it.",
+      "password": "Temporary password",
+      "password_hint": "New accounts only",
+      "password_note": "Used for a new account only; the employee changes it on first login. A number that already has an account (e.g. a customer) is linked without changing its password.",
+      "save": "Add employee",
+      "saved": "Employee added",
+      "phone_note": "The number can't be changed after adding. To change it, remove the employee and add them again.",
+      "pick_role": "Pick the role",
+      "title_edit": "Edit team member"
+    },
+    "gender": {
+      "male": "Male",
+      "female": "Female"
+    },
+    "provider_form": {
+      "title": "New service provider",
+      "photo": "Photo",
+      "photo_hint": "Tap to add a photo",
+      "photo_later": "The photo wasn't uploaded; add it when editing.",
+      "photo_failed": "Couldn't upload the photo.",
+      "name_ar": "Name (Arabic)",
+      "name_ar_hint": "مثلاً: سارة",
+      "name_en": "Name (English)",
+      "name_en_hint": "e.g. Sara",
+      "title_ar": "Title (Arabic)",
+      "title_ar_hint": "مثلاً: خبيرة تجميل",
+      "title_en": "Title (English)",
+      "title_en_hint": "e.g. Beauty expert",
+      "gender": "Gender",
+      "bio_ar": "Bio (Arabic)",
+      "bio_ar_hint": "الخبرات والمهارات",
+      "bio_en": "Bio (English)",
+      "bio_en_hint": "Experience and skills",
+      "section_basic": "Basic info",
+      "section_profile": "Profile for customers",
+      "section_services": "Services they give",
+      "pick_gender": "Choose the gender",
+      "no_services": "No services yet. Add a service first: every service provider must give at least one.",
+      "services_note": "Pick at least one service. The own price and duration are optional; without them the service's price and duration apply.",
+      "own_price": "Own price",
+      "own_duration": "Own duration",
+      "hours_later": "Working hours in the branches and time off are set after adding. Without working hours they can't be booked.",
+      "save": "Add service provider",
+      "saved": "Service provider added",
+      "title_edit": "Edit service provider"
+    },
+    "availability": {
+      "available": "Available",
+      "untilEndOfDay": "Unavailable until end of day",
+      "untilTime": "Unavailable until a set time",
+      "indefinitely": "Unavailable"
+    },
+    "booking_setup": {
+      "title": "Booking setup",
+      "visibility": "A service shows for booking only when it has at least one active service provider with working hours in the branch.",
+      "no_permission": "You don't have permission for this step.",
+      "steps": {
+        "settings": {
+          "title": "Booking settings",
+          "body": "Time between slots, minimum notice, furthest bookable day, automatic or manual confirmation and its time limit, several services per booking."
+        },
+        "services": {
+          "title": "Each service",
+          "body": "At the shop, at the customer's home or both, home fee and max distance, and the break after the service."
+        },
+        "providers": {
+          "title": "Service providers",
+          "body": "Name, photo and the services they give (optionally at their own price or duration), then their hours in each branch."
+        },
+        "time_off": {
+          "title": "Time off",
+          "body": "Time off for a service provider when needed (refused if they have bookings in that period).",
+          "pending": "Adding time off will be available once the service providers list is connected."
+        }
+      }
+    },
+    "time_off_form": {
+      "title": "New time off",
+      "note": "Time off is refused if the service provider has bookings in that period; cancel them first.",
+      "start": "From",
+      "end": "To",
+      "pick_times": "Pick the time off start and end",
+      "reason": "Reason",
+      "reason_hint": "e.g. Annual leave",
+      "save": "Save time off",
+      "saved": "Time off saved"
+    },
+    "team": {
+      "empty": "No employees yet. Add one with the + button.",
+      "status_saved": "Employee status updated",
+      "remove": "Remove",
+      "remove_title": "Remove employee",
+      "remove_confirm": "Remove \"{name}\" from the business? Their account stays.",
+      "removed": "Employee removed"
+    },
+    "service_providers": {
+      "title": "Service providers",
+      "empty": "No service providers yet. Add the first one with +.",
+      "no_hours": "No working hours in any branch: can't be booked until you add them.",
+      "services_count": "{} services",
+      "status_saved": "Service provider status updated",
+      "delete": "Delete",
+      "delete_title": "Delete service provider",
+      "delete_confirm": "Delete \"{name}\"? Their past bookings stay.",
+      "deleted": "Service provider deleted",
+      "unreadable": "The service provider's current data couldn't be read, so editing is off for now."
+    },
+    "provider_hours": {
+      "title": "{}'s hours",
+      "branch": "Branch",
+      "off": "Off",
+      "pick_branch": "Pick the branch of every period",
+      "end_after_start": "On {} a period must end after it starts, on the same day",
+      "overlap": "On {} some periods overlap",
+      "unknown_hours": "The current hours couldn't be read. Saving replaces the whole week, so check every day first.",
+      "save": "Save hours",
+      "saved": "Hours saved"
+    },
+    "time_offs": {
+      "title": "{}'s time off",
+      "empty": "No current or upcoming time off",
+      "include_past": "Show past time off",
+      "delete": "Delete",
+      "delete_title": "Delete time off",
+      "delete_confirm": "Delete this time off?",
+      "deleted": "Time off deleted"
+    },
+    "business_profile": {
+      "title": "Business profile",
+      "edit": "Edit business profile",
+      "name_ar": "Business name (Arabic)",
+      "name_ar_hint": "صالون الريم",
+      "name_en": "Business name (English)",
+      "name_en_hint": "e.g. Al Reem Salon",
+      "description": "About the business",
+      "description_ar": "About (Arabic)",
+      "description_ar_hint": "عرّف عملاءك بنشاطك",
+      "description_en": "About (English)",
+      "description_en_hint": "Describe your business",
+      "phone": "Contact number",
+      "instagram": "Instagram",
+      "instagram_hint": "https://instagram.com/...",
+      "website": "Website",
+      "website_hint": "https://...",
+      "license": "License number",
+      "categories": "Categories",
+      "logo": "Logo",
+      "cover": "Cover image",
+      "pick_image": "Pick an image",
+      "replace_image": "Replace the current image",
+      "remove_image": "Remove the current image",
+      "unreadable": "The current business data couldn't be read, so editing is off for now to avoid erasing it.",
+      "save": "Save changes",
+      "saved": "Business profile saved"
+    },
+    "complaints": {
+      "title": "Complaints",
+      "empty": "No complaints",
+      "open_only": "Open only",
+      "new": "New complaint",
+      "category": "Type",
+      "pick_category": "Pick the complaint type",
+      "subject": "Subject",
+      "subject_hint": "A short title",
+      "message": "Details",
+      "message_hint": "Describe the problem",
+      "booking_number": "Booking number",
+      "booking_number_hint": "If it's about a booking",
+      "attachments": "Attachments (up to 3)",
+      "send": "Send complaint",
+      "sent": "Complaint sent",
+      "reply_hint": "Write your reply...",
+      "replied": "Reply sent",
+      "you": "You",
+      "rafeg_team": "Rafeg team",
+      "customer": "Customer",
+      "cant_open": "No app can open this file",
+      "categories": {
+        "orderIssue": "Order issue",
+        "deliveryIssue": "Delivery issue",
+        "bookingIssue": "Booking issue",
+        "paymentRefund": "Payment or refund",
+        "settlement": "Settlement",
+        "customerBehavior": "Customer behavior",
+        "technical": "Technical issue",
+        "other": "Other"
+      },
+      "statuses": {
+        "open": "Open",
+        "inProgress": "In progress",
+        "waitingForReply": "Waiting for your reply",
+        "resolved": "Resolved",
+        "closed": "Closed"
+      }
+    },
+    "ads": {
+      "title": "Ads",
+      "empty": "No ads yet. Create your first one with +.",
+      "new": "New ad",
+      "edit": "Edit ad",
+      "save": "Save as draft",
+      "saved": "Ad saved",
+      "section_content": "Content",
+      "section_contact": "Contact",
+      "section_targeting": "Targeting",
+      "section_package": "Package",
+      "title_ar": "Title (Arabic)",
+      "title_ar_hint": "عنوان الإعلان",
+      "title_en": "Title (English)",
+      "title_en_hint": "Ad title",
+      "description_ar": "Description (Arabic)",
+      "description_ar_hint": "وصف الإعلان",
+      "description_en": "Description (English)",
+      "description_en_hint": "Ad description",
+      "contact_note": "A contact number or a link is required.",
+      "phone": "Contact number",
+      "link": "Link",
+      "link_hint": "https://...",
+      "categories": "Categories",
+      "areas": "Areas",
+      "all_kuwait": "None selected = all of Kuwait",
+      "areas_count": "{} areas selected",
+      "keywords": "Search keywords",
+      "keywords_hint": "Type a word, then +",
+      "package": "Package",
+      "price": "Duration and price",
+      "days": "{} days",
+      "starts": "Starts {}",
+      "ends": "Ends {}",
+      "add_image": "Add image",
+      "main_image": "Main",
+      "image_added": "Image added",
+      "image_deleted": "Image deleted",
+      "images_ordered": "Main image set",
+      "submit": "Send for review",
+      "submitted": "Ad sent for review",
+      "withdraw": "Withdraw from review",
+      "withdrawn": "Ad withdrawn back to draft",
+      "pay": "Pay and activate",
+      "request_revision": "Request a content change",
+      "send_revision": "Send change request",
+      "revision_sent": "Change request sent",
+      "revision_pending": "A change request is under review; the ad shows its current content until approved.",
+      "cancel_revision": "Cancel change request",
+      "revision_cancelled": "Change request cancelled",
+      "delete": "Delete ad",
+      "delete_confirm": "Delete this ad?",
+      "deleted": "Ad deleted",
+      "rejection": "Rejection reason",
+      "stats": "Last 30 days",
+      "impressions": "Impressions",
+      "clicks": "Clicks",
+      "click_rate": "Click rate",
+      "statuses": {
+        "draft": "Draft",
+        "pendingReview": "Pending review",
+        "approved": "Approved (awaiting payment)",
+        "active": "Active",
+        "expired": "Expired",
+        "rejected": "Rejected",
+        "suspended": "Suspended"
+      }
+    },
+    "branch_items": {
+      "title": "{} services",
+      "empty": "No services",
+      "only_unavailable": "Unavailable only",
+      "branch_price": "Branch price",
+      "price_title": "Price in this branch",
+      "price_note": "Leave it empty to use the base price.",
+      "save": "Save",
+      "price_saved": "Price saved",
+      "availability_title": "Availability in this branch",
+      "availability_saved": "Availability updated",
+      "select_many": "Select several services",
+      "selected": "Selected",
+      "apply_selected": "Set availability of selected ({})"
+    },
+    "categories": {
+      "title": "Service categories",
+      "empty": "No categories yet. Add the first one with +.",
+      "items_count": "{} services",
+      "status_saved": "Category status updated",
+      "ordered": "Order saved",
+      "delete": "Delete",
+      "delete_title": "Delete category",
+      "delete_confirm": "Delete the category \"{name}\"? Only an empty category can be deleted.",
+      "deleted": "Category deleted"
+    }
+  },
+  "subscription": {
+    "title": "Subscription & plans",
+    "info": "Subscription info",
+    "none_title": "No active subscription",
+    "none_note": "Customers can't see your business until you pick a plan and your subscription is active.",
+    "choose_plan": "Choose a plan",
+    "renew": "Renew / change plan",
+    "plan": "Plan",
+    "amount": "Amount",
+    "starts": "Start date",
+    "ends": "End date",
+    "status_label": "Status",
+    "period_label": "Period",
+    "limits": "Plan limits",
+    "unlimited": "Unlimited",
+    "keep": "Keep",
+    "period": {
+      "days": "{} days",
+      "months": "{} months",
+      "years": "{} years"
+    },
+    "limit_type": {
+      "branches": "Branches",
+      "staff": "Team accounts",
+      "catalog_items": "Services",
+      "active_offers": "Active offers",
+      "service_staff": "Service providers"
+    },
+    "status": {
+      "active": "Active",
+      "trial": "Trial",
+      "paid": "Paid",
+      "pending": "Awaiting payment",
+      "pendingpayment": "Awaiting payment",
+      "scheduled": "Scheduled",
+      "expired": "Expired",
+      "cancelled": "Cancelled",
+      "canceled": "Cancelled",
+      "failed": "Failed"
+    },
+    "pending": {
+      "title": "Subscription awaiting payment",
+      "pay": "Complete payment"
+    },
+    "scheduled": {
+      "title": "Scheduled plan change",
+      "cancel": "Cancel scheduled change",
+      "cancel_confirm": "Cancel the scheduled plan change? Your current subscription stays as it is.",
+      "cancelled": "Scheduled change cancelled"
+    },
+    "plans": {
+      "title": "Plans",
+      "empty": "No plans available right now.",
+      "trial": "Trial",
+      "free": "Free",
+      "commission": "{} commission",
+      "no_commission": "No commission",
+      "until": "Until {}",
+      "no_prices": "This plan has no prices.",
+      "choose": "Choose this plan"
+    },
+    "checkout": {
+      "title": "Confirm subscription",
+      "code": "Discount code",
+      "code_hint": "Enter the code",
+      "apply": "Apply",
+      "code_applied": "Discount code applied",
+      "summary": "Price summary",
+      "subtotal": "Plan price",
+      "discount": "Discount",
+      "credit": "Credit for remaining days",
+      "total": "Total",
+      "online_note": "Payment is online only, through MyFatoorah. An upgrade starts now; a downgrade starts when your current subscription ends.",
+      "confirm": "Confirm subscription",
+      "done": "Subscribed"
+    },
+    "add_ons": {
+      "title": "Add-ons",
+      "available": "Available add-ons",
+      "purchased": "Purchased add-ons",
+      "none_available": "No add-ons available right now.",
+      "none_purchased": "You haven't bought any add-on on your current subscription.",
+      "units_count": "{} units",
+      "per_unit": "per unit",
+      "prorated_note": "Priced for the time left on your subscription.",
+      "units": "Units",
+      "buy": "Buy",
+      "bought": "Add-on added"
+    },
+    "history": {
+      "title": "Subscription history",
+      "empty": "No previous subscriptions.",
+      "original_price": "Original price",
+      "discount": "Discount",
+      "upgrade_credit": "Upgrade credit",
+      "paid": "Amount paid",
+      "cancelled_at": "Cancelled on",
+      "cancellation_reason": "Cancellation reason"
+    },
+    "payment": {
+      "title": "Payment",
+      "open_failed": "Couldn't open the payment page.",
+      "paying": "Complete the payment on MyFatoorah",
+      "paying_note": "The payment page is open. Once you've paid, come back to the app and we'll check the status automatically.",
+      "done_paying": "I've paid, check now",
+      "open_again": "Open the payment page again",
+      "checking": "Checking the payment status…",
+      "pending": "Payment processing",
+      "pending_note": "The payment isn't confirmed yet. Check again in a moment.",
+      "check_again": "Check again",
+      "paid": "Payment successful",
+      "paid_note": "Your payment is confirmed.",
+      "finish": "Done",
+      "failed": "Payment not completed",
+      "failed_note": "The payment didn't go through. You can try again.",
+      "retry": "Try paying again"
+    },
+    "receipt": {
+      "title": "Receipt",
+      "view": "View receipt",
+      "total": "Amount paid",
+      "number": "Receipt number",
+      "date": "Date",
+      "status": "Status",
+      "method": "Payment method",
+      "subtotal": "Before discount",
+      "discount": "Discount",
+      "details": "Details"
+    },
+    "gate": {
+      "title": "Choose a plan to continue",
+      "later": "Later"
+    },
+    "required_note": "Your business was approved. Pick a plan now: branches, services and staff can't be added without an active subscription.",
+    "limit_reached": "You've reached your plan's limit. Upgrade to add more.",
+    "limit_reached_staff": "The business reached its plan's limit. Ask the owner to upgrade.",
+    "upgrade": "Upgrade"
+  },
+  "driver": {
+    "tabs": {
+      "home": "Home",
+      "notifications": "Notifications",
+      "account": "Account"
+    },
+    "vehicle": {
+      "car": "Car",
+      "motorcycle": "Motorcycle"
+    },
+    "km": "{} km",
+    "minutes": "{} min",
+    "ready_now": "Ready now",
+    "ready_in": "Ready in {}",
+    "delivery_status": {
+      "searchingDriver": "Searching for a driver",
+      "driverAssigned": "Heading to the branch",
+      "arrivedAtBranch": "At the branch",
+      "pickedUp": "On the way to the customer",
+      "arrivedAtCustomer": "At the customer",
+      "delivered": "Delivered",
+      "unknown": "In progress"
+    },
+    "stepper": {
+      "driverAssigned": "Accepted",
+      "arrivedAtBranch": "At branch",
+      "pickedUp": "Picked up",
+      "delivered": "Delivered"
+    },
+    "step": {
+      "arrivedBranch": "At the branch",
+      "pickedUp": "Order picked up",
+      "arrivedCustomer": "At the customer",
+      "delivered": "Delivered",
+      "done": {
+        "arrivedBranch": "Arrival at the branch recorded",
+        "pickedUp": "Pickup recorded",
+        "arrivedCustomer": "Arrival at the customer recorded",
+        "delivered": "Order delivered"
+      }
+    },
+    "tracking": {
+      "title": "Rafeg: you're available",
+      "body": "Your location is being sent so delivery offers reach you"
+    },
+    "location": {
+      "title": "Location needed",
+      "off": "Location services are off. Turn them on to receive deliveries.",
+      "denied": "You can't go online without location access. Allow Rafeg to use your location in Settings.",
+      "failed": "Couldn't get your location right now. Try again.",
+      "open_settings": "Open settings"
+    },
+    "home": {
+      "morning": "Good morning 👋",
+      "evening": "Good evening 👋",
+      "status_now": "Your status",
+      "online": "Available for deliveries",
+      "offline": "Unavailable",
+      "online_hint": "Your location is sent automatically while available",
+      "offline_hint": "Tap to go online and receive delivery offers",
+      "company": "Company",
+      "vehicle": "Vehicle",
+      "active": "Active deliveries",
+      "open_delivery": "Open",
+      "empty_online": "No active deliveries. Offers will show up here.",
+      "empty_offline": "No active deliveries. Go online to receive delivery offers.",
+      "offer_hint": "A new delivery offer will open automatically with an alert sound"
+    },
+    "offer": {
+      "title": "New delivery offer",
+      "customer_area": "Customer area",
+      "to_branch": "To branch",
+      "delivery_distance": "Delivery distance",
+      "fee": "Delivery fee",
+      "accept": "Accept",
+      "reject": "Reject",
+      "accepted": "Delivery accepted",
+      "expired": "The offer expired",
+      "ends_in": "The offer ends in {} seconds",
+      "seconds_short": "{}s",
+      "ready": "Order ready",
+      "withdrawn": "This offer is no longer available"
+    },
+    "delivery": {
+      "pickup_from": "Pick up from",
+      "deliver_to": "Deliver to",
+      "order_number": "Order number",
+      "distance": "Distance",
+      "closed": "This delivery has ended",
+      "no_location": "This address has no location",
+      "google_maps": "Google Maps",
+      "apple_maps": "Apple Maps",
+      "details": "Delivery details",
+      "ready_note": "The order will be ready in about {}",
+      "customer_note": "Customer note: {}",
+      "paid_note": "Paid online — collect nothing from the customer",
+      "paid": "Paid",
+      "accepted_at": "Accepted at {}",
+      "eta": "Expected time",
+      "remaining": "Remaining distance"
+    },
+    "cancel": {
+      "button": "Drop this delivery",
+      "title": "Drop the delivery",
+      "notice": "Only before pickup. The order goes back to find another driver",
+      "reasons": {
+        "vehicle": "Vehicle breakdown",
+        "branch_late": "The branch is late preparing the order",
+        "emergency": "Emergency",
+        "other": "Other reason"
+      },
+      "text_hint": "Add details (optional)...",
+      "text_required": "Write the reason...",
+      "submit": "Confirm",
+      "done": "Delivery dropped",
+      "before_pickup": "(before pickup only)",
+      "pick_reason": "Choose a reason",
+      "back": "Back"
+    },
+    "confirm": {
+      "title": "Confirm delivery?",
+      "body": "Make sure you handed the order to the customer. Once confirmed, the order is completed and the customer gets a WhatsApp message.",
+      "submit": "Yes, delivered",
+      "customer": "Customer",
+      "payment": "Payment",
+      "paid_online": "Paid online"
+    },
+    "account": {
+      "title": "Account",
+      "role": "Delivery driver",
+      "info": "My details",
+      "phone": "Phone number",
+      "plate": "Plate number",
+      "language": "Language",
+      "logout_confirm": "You'll go offline, your location will stop being sent, and you'll be signed out. Continue?",
+      "personal": "Personal data",
+      "name": "Name",
+      "edit_note": "Your delivery company edits your details and vehicle from its dashboard."
+    },
+    "password": {
+      "title": "Change password",
+      "notice": "For your account's security, change the temporary password your delivery company gave you before continuing",
+      "current_temporary": "Current (temporary) password",
+      "confirm_hint": "Re-enter the password",
+      "rule_length": "At least {} characters",
+      "rule_differs": "Different from the current password",
+      "rule_match": "Matches the confirmation",
+      "submit": "Save and continue"
+    },
+    "within": "In {}"
+  }
+}
