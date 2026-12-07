@@ -11,6 +11,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:rafeg/core/config/env.dart';
 import 'package:rafeg/core/server/dio_helper.dart';
 import 'package:rafeg/core/user_case_state/user_case_state.dart';
+import 'package:rafeg/managment/app_update/app_update.dart';
 import 'package:rafeg/managment/notifications/push_notifications.dart';
 import 'package:rafeg/util/NavigatorObserver/Navigator_observe.dart';
 import 'package:rafeg/util/animation/app_page_transitions.dart';
@@ -50,6 +51,8 @@ void main() async {
   await EasyLocalization.ensureInitialized();
   // Firebase + push (registered with the backend once a session opens).
   await PushNotifications.init();
+  // Update dialog from Remote Config (needs Firebase; never waits).
+  AppUpdate.init();
 
   DioClient.onSessionExpired = () => toRemoveAll(const LoginPage());
   // Status and permissions can change: reload `auth/me` after each refresh.

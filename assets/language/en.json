@@ -1,5 +1,14 @@
 {
   "app_name": "Rafeg",
+  "app_update": {
+    "title": "A new update is available",
+    "message": "Update the app to the latest version to get the new features and improvements.",
+    "force_title": "Update required",
+    "force_message": "This version is no longer supported. Update the app to keep using it.",
+    "versions": "Your version {} → new version {}",
+    "update": "Update now",
+    "later": "Later"
+  },
   "general": {
     "error": "An error occurred",
     "retry": "Retry",
