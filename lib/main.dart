@@ -8,22 +8,38 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:rafeg/core/config/env.dart';
 import 'package:rafeg/core/server/dio_helper.dart';
 import 'package:rafeg/core/user_case_state/user_case_state.dart';
 import 'package:rafeg/managment/notifications/push_notifications.dart';
 import 'package:rafeg/util/NavigatorObserver/Navigator_observe.dart';
 import 'package:rafeg/util/animation/app_page_transitions.dart';
+import 'package:rafeg/util/app_text_scaler.dart';
 import 'package:rafeg/util/constants/app_colors.dart';
 import 'package:rafeg/util/route.dart';
 import 'package:rafeg/util/storge/token_storage.dart';
 import 'package:rafeg/view/auth/session_router.dart';
 import 'package:rafeg/view/auth/login_page.dart';
 import 'package:rafeg/view/professional_services/subscription/subscription_gate.dart';
+import 'package:rafeg/view/shared/missing_env_app.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+
+  // Keys and addresses come from `.env` (bundled asset, or
+  // `--dart-define-from-file`). Read them before anything touches the API.
+  // Without them nothing else can work: say so instead of failing later.
+  await Env.load();
+  if (Env.missing.isNotEmpty) {
+    debugPrint(
+      'Missing env values ${Env.missing}: fill them in .env '
+      '(see .env.example), then stop and run again.',
+    );
+    runApp(MissingEnvApp(missing: Env.missing));
+    return;
+  }
   // Cairo is bundled in assets/google_fonts/: never fetch fonts from
   // fonts.gstatic.com (fails offline and on blocked networks). A weight
   // missing from the folder then throws in debug instead of downloading.
@@ -97,6 +113,7 @@ class _MyAppState extends State<MyApp> {
       builder: (context, child) {
         child = botToastBuilder(context, child);
         // Built under DevicePreview's MediaQuery, so the fixed text scale
+        // (AppTextScaler: the design's sizes, enlarged a little)
         // applies to the previewed device's metrics, not the host window's.
         final app = _LocaleRefresher(child: child);
         return DevicePreview.appBuilder(
@@ -106,7 +123,7 @@ class _MyAppState extends State<MyApp> {
                 (context) => MediaQuery(
                   data: MediaQuery.of(
                     context,
-                  ).copyWith(textScaler: TextScaler.linear(1.0)),
+                  ).copyWith(textScaler: const AppTextScaler()),
                   child: app,
                 ),
           ),

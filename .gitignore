@@ -44,7 +44,11 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
-# Google Maps key (iOS); Android keeps it in android/local.properties
+# Environment (keys, server addresses): only the template is committed
+.env
+.env.*
+!.env.example
+# Old per-platform Maps key files (now in .env)
 ios/Flutter/Maps.xcconfig
 
 # Project docs (guide, Swagger, legal texts): kept local, not on GitHub

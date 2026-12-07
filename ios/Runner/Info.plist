@@ -20,8 +20,6 @@
 		<string>tel</string>
 		<string>comgooglemaps</string>
 	</array>
-	<key>GMSApiKey</key>
-	<string>$(MAPS_API_KEY)</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Rafeg uses your location to set your branch's position, and to send a driver's position while available for deliveries.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>

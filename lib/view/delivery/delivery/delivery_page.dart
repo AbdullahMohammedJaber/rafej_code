@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:rafeg/util/maps_availability.dart';
 import 'package:rafeg/core/data/response/driver/driver_models.dart';
 import 'package:rafeg/managment/driver/driver_cubit.dart';
 import 'package:rafeg/util/animation/app_animations.dart';
@@ -726,9 +727,9 @@ class _TrackingLayoutState extends State<_TrackingLayout> {
   }
 }
 
-/// Google Maps with the branch and the customer. Without the Maps key (from
-/// Eng. Ola's team) the tiles stay blank; the buttons still open the
-/// navigation apps.
+/// Google Maps with the branch and the customer. Without the Maps key the
+/// tiles stay blank on Android, and iOS shows the blank box ([MapGate]); the
+/// buttons still open the navigation apps.
 class _Map extends StatelessWidget {
   final Delivery delivery;
 
@@ -737,38 +738,42 @@ class _Map extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final customer = delivery.customer;
-    if (!customer.hasLocation) {
-      return const ColoredBox(
-        color: Color(0xFFF1F3EF),
-        child: Center(
-          child: Icon(LucideIcons.map, size: 48, color: AppColors.faint),
-        ),
-      );
-    }
-    final at = LatLng(customer.latitude!, customer.longitude!);
-    return GoogleMap(
-      initialCameraPosition: CameraPosition(target: at, zoom: 14),
-      markers: {
-        Marker(
-          markerId: const MarkerId('customer'),
-          position: at,
-          icon: BitmapDescriptor.defaultMarkerWithHue(
-            BitmapDescriptor.hueGreen,
-          ),
-          infoWindow: InfoWindow(title: customer.name),
-        ),
-      },
-      // The driver's dot needs the location permission (asked when going
-      // online).
-      myLocationEnabled: true,
-      myLocationButtonEnabled: false,
-      zoomControlsEnabled: false,
-      mapToolbarEnabled: false,
-      compassEnabled: false,
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.sizeOf(context).height * 0.4,
-        top: 60,
+    const blank = ColoredBox(
+      color: Color(0xFFF1F3EF),
+      child: Center(
+        child: Icon(LucideIcons.map, size: 48, color: AppColors.faint),
       ),
+    );
+    if (!customer.hasLocation) return blank;
+    final at = LatLng(customer.latitude!, customer.longitude!);
+    // iOS crashes on a map without the key: show the blank box instead.
+    return MapGate(
+      fallback: blank,
+      map:
+          (context) => GoogleMap(
+            initialCameraPosition: CameraPosition(target: at, zoom: 14),
+            markers: {
+              Marker(
+                markerId: const MarkerId('customer'),
+                position: at,
+                icon: BitmapDescriptor.defaultMarkerWithHue(
+                  BitmapDescriptor.hueGreen,
+                ),
+                infoWindow: InfoWindow(title: customer.name),
+              ),
+            },
+            // The driver's dot needs the location permission (asked when going
+            // online).
+            myLocationEnabled: true,
+            myLocationButtonEnabled: false,
+            zoomControlsEnabled: false,
+            mapToolbarEnabled: false,
+            compassEnabled: false,
+            padding: EdgeInsets.only(
+              bottom: MediaQuery.sizeOf(context).height * 0.4,
+              top: 60,
+            ),
+          ),
     );
   }
 }

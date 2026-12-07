@@ -1,5 +1,8 @@
-/// Test server while true. Each environment's address comes from Eng. Ola.
-bool testMode = true;
+import 'package:rafeg/core/config/env.dart';
+
+/// Test server while true (`APP_ENV` in `.env`). Each environment's address
+/// comes from Eng. Ola.
+bool testMode = Env.isTest;
 
 /// Serves auth and registration from local mock data instead of the backend
 /// (the only data sources that read it). Off: they hit the test server.
@@ -10,16 +13,11 @@ bool useMockData = false;
 class ApiService {
   ApiService._();
 
-  /// The test server hosts the live Swagger:
-  /// https://api.rfeej.com/swagger/index.html (copy in
-  /// `docs/api/swagger-v1.json`).
-  static const String _testUrl = 'https://api.rfeej.com';
-
-  // TODO: the production address, from Eng. Ola (test server until then).
-  static const String _productionUrl = _testUrl;
-
-  static String url = testMode ? _testUrl : _productionUrl;
-  static String domain = '$url/api/';
+  /// `API_BASE_URL` from the env file (test: https://api.rfeej.com, which
+  /// hosts the live Swagger; production: from Eng. Ola). A trailing `/` is
+  /// dropped.
+  static final String url = Env.apiBaseUrl.replaceFirst(RegExp(r'/+$'), '');
+  static final String domain = '$url/api/';
 
   /// Replaces `{key}` placeholders, e.g.
   /// `ApiService.path(ApiService.someDetails, {'id': 5})`.

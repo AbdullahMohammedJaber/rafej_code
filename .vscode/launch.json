@@ -1,0 +1,20 @@
+{
+  // .env is bundled and read at startup (Env.load). Store builds use the
+  // command line with --dart-define-from-file=.env.production.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Rafeg",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart"
+    },
+    {
+      "name": "Rafeg (profile)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "profile",
+      "program": "lib/main.dart"
+    }
+  ]
+}

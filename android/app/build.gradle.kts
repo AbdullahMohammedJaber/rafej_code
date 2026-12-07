@@ -1,3 +1,4 @@
+import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -10,15 +11,40 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// The Google Maps key (branch location picker), restricted to the app's
-// package. Put `MAPS_API_KEY=...` in android/local.properties (not committed)
-// or pass it as an environment variable.
-val mapsApiKey: String = run {
+// Values from the env file (`MAPS_API_KEY`, restricted to the app's package).
+// Order: the file passed to Flutter (`--dart-define-from-file=...`, which
+// Flutter hands over as the base64 `dart-defines` property), then the
+// project's `.env`, then android/local.properties, then the OS environment.
+fun envValue(name: String): String? {
+    val defines = (project.findProperty("dart-defines") as String?)
+        ?.split(",")
+        ?.mapNotNull { encoded ->
+            runCatching { String(Base64.getDecoder().decode(encoded)) }.getOrNull()
+        }
+        ?.mapNotNull { it.split("=", limit = 2).takeIf { pair -> pair.size == 2 } }
+        ?.associate { it[0] to it[1] }
+        .orEmpty()
+    defines[name]?.takeIf { it.isNotBlank() }?.let { return it }
+
+    val envFile = rootProject.file("../.env")
+    if (envFile.exists()) {
+        envFile.readLines()
+            .map { it.trim() }
+            .firstOrNull { it.startsWith("$name=") }
+            ?.substringAfter("=")
+            ?.trim()
+            ?.trim('"', '\'')
+            ?.takeIf { it.isNotBlank() }
+            ?.let { return it }
+    }
+
     val props = Properties()
-    val file = rootProject.file("local.properties")
-    if (file.exists()) file.inputStream().use { props.load(it) }
-    props.getProperty("MAPS_API_KEY") ?: System.getenv("MAPS_API_KEY") ?: ""
+    val local = rootProject.file("local.properties")
+    if (local.exists()) local.inputStream().use { props.load(it) }
+    return props.getProperty(name) ?: System.getenv(name)
 }
+
+val mapsApiKey: String = envValue("MAPS_API_KEY") ?: ""
 
 // Release signing (Google Play upload key): android/key.properties points at
 // android/keystore/rafeg-upload.jks. Both are git-ignored; keep a backup.

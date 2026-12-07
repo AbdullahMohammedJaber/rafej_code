@@ -6,6 +6,7 @@ import 'package:rafeg/util/animation/app_animations.dart';
 import 'package:rafeg/util/constants/app_colors.dart';
 import 'package:rafeg/util/constants/app_text_styles.dart';
 import 'package:rafeg/util/device_location.dart';
+import 'package:rafeg/util/maps_availability.dart';
 import 'package:rafeg/util/widgets/gradient_button.dart';
 import 'package:rafeg/view/shared/widgets/dash_page.dart';
 
@@ -16,8 +17,9 @@ import 'package:rafeg/view/shared/widgets/dash_page.dart';
 /// the picked [LatLng].
 ///
 /// The Maps key is set per platform (`MAPS_API_KEY`, restricted to the app's
-/// package; Eng. Ola's team provides it). Without it the map tiles stay
-/// blank, but the pin and the device position still work.
+/// package). Without it Android shows blank tiles, and iOS (where a map
+/// without a key crashes) shows [_NoMap] through [MapGate]: the device
+/// position button still sets the location.
 class LocationPickerPage extends StatefulWidget {
   /// Where the pin starts (the device's position, or the current value).
   final LatLng? initial;
@@ -66,21 +68,25 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
       body: Stack(
         children: [
           Positioned.fill(
-            child: GoogleMap(
-              initialCameraPosition: CameraPosition(
-                target: _target,
-                zoom: widget.initial == null ? 11 : 17,
-              ),
-              onMapCreated: (controller) => _map = controller,
-              onCameraMoveStarted: () => setState(() => _moving = true),
-              onCameraMove: (camera) => _target = camera.target,
-              onCameraIdle: () => setState(() => _moving = false),
-              onTap: _goTo,
-              myLocationEnabled: false,
-              myLocationButtonEnabled: false,
-              zoomControlsEnabled: false,
-              mapToolbarEnabled: false,
-              compassEnabled: false,
+            child: MapGate(
+              fallback: _NoMap(target: _target),
+              map:
+                  (context) => GoogleMap(
+                    initialCameraPosition: CameraPosition(
+                      target: _target,
+                      zoom: widget.initial == null ? 11 : 17,
+                    ),
+                    onMapCreated: (controller) => _map = controller,
+                    onCameraMoveStarted: () => setState(() => _moving = true),
+                    onCameraMove: (camera) => _target = camera.target,
+                    onCameraIdle: () => setState(() => _moving = false),
+                    onTap: _goTo,
+                    myLocationEnabled: false,
+                    myLocationButtonEnabled: false,
+                    zoomControlsEnabled: false,
+                    mapToolbarEnabled: false,
+                    compassEnabled: false,
+                  ),
             ),
           ),
           // The pin: its tip marks the map's centre.
@@ -164,6 +170,45 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// In place of the map when it can't be shown: a note and the picked
+/// coordinates (set by the device position button).
+class _NoMap extends StatelessWidget {
+  final LatLng target;
+
+  const _NoMap({required this.target});
+
+  @override
+  Widget build(BuildContext context) {
+    return ColoredBox(
+      color: const Color(0xFFF1F3EF),
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(32, 0, 32, 140),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(LucideIcons.mapPinOff, size: 44, color: AppColors.faint),
+              const SizedBox(height: 12),
+              Text(
+                'dashboard.branch_form.map_unavailable'.tr(),
+                textAlign: TextAlign.center,
+                style: AppTextStyles.cairo(12.5, color: AppColors.muted),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                '${target.latitude.toStringAsFixed(6)}, '
+                '${target.longitude.toStringAsFixed(6)}',
+                textDirection: TextDirection.ltr,
+                style: AppTextStyles.cairo(12, weight: FontWeight.w700),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
