@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:rafeg/util/animation/app_animations.dart';
 import 'package:rafeg/util/constants/app_colors.dart';
 import 'package:rafeg/util/constants/app_text_styles.dart';
 import 'package:rafeg/view/shared/widgets/dash_form.dart';
@@ -54,7 +55,8 @@ class _ReasonSheetState extends State<_ReasonSheet> {
         20 + MediaQuery.viewInsetsOf(context).bottom,
       ),
       child: SafeArea(
-        child: Column(
+        child: StaggeredColumn(
+          offsetY: 16,
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

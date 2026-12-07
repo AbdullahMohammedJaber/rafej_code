@@ -2,6 +2,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:rafeg/core/user_case_state/user_case_state.dart';
 import 'package:rafeg/managment/auth/helper_auth.dart';
+import 'package:rafeg/util/animation/app_animations.dart';
+import 'package:rafeg/util/constants/app_assets.dart';
 import 'package:rafeg/util/constants/app_colors.dart';
 import 'package:rafeg/util/message_flash.dart';
 import 'package:rafeg/util/route.dart';
@@ -49,9 +51,25 @@ class _SessionLoadingPageState extends State<SessionLoadingPage> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    // The logo floats over the loader while `me` loads.
+    return Scaffold(
       backgroundColor: AppColors.surface,
-      body: Center(child: AppLoader.page()),
+      body: Center(
+        child: FadeSlideIn(
+          offsetY: 0,
+          beginScale: 0.85,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              FloatingMotion(
+                child: Image.asset(AppAssets.logo, width: 110, height: 110),
+              ),
+              const SizedBox(height: 28),
+              const AppLoader.inline(),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

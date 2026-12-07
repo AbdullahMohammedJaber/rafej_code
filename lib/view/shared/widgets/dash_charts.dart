@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:rafeg/util/animation/app_animations.dart';
 import 'package:rafeg/util/constants/app_colors.dart';
 import 'package:rafeg/util/constants/app_text_styles.dart';
 
@@ -29,7 +30,10 @@ class SmoothAreaChart extends StatelessWidget {
   Widget build(BuildContext context) {
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
-      duration: const Duration(milliseconds: 900),
+      duration:
+          AppMotion.reduced(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 900),
       curve: Curves.easeOutCubic,
       builder:
           (context, progress, _) => CustomPaint(
@@ -42,6 +46,8 @@ class SmoothAreaChart extends StatelessWidget {
               yTicks: yTicks,
               strokeWidth: strokeWidth,
               progress: progress,
+              // Painted text doesn't read the app's text scale by itself.
+              textScaler: MediaQuery.textScalerOf(context),
             ),
           ),
     );
@@ -56,6 +62,7 @@ class _AreaPainter extends CustomPainter {
   final List<double> yTicks;
   final double strokeWidth;
   final double progress;
+  final TextScaler textScaler;
 
   _AreaPainter({
     required this.points,
@@ -65,6 +72,7 @@ class _AreaPainter extends CustomPainter {
     required this.yTicks,
     required this.strokeWidth,
     required this.progress,
+    required this.textScaler,
   });
 
   static final _axisStyle = AppTextStyles.cairo(8, color: AppColors.hint);
@@ -141,6 +149,7 @@ class _AreaPainter extends CustomPainter {
     final painter = TextPainter(
       text: TextSpan(text: text, style: _axisStyle),
       textDirection: TextDirection.rtl,
+      textScaler: textScaler,
     )..layout();
     var dx = anchor.dx;
     if (center) dx -= painter.width / 2;
@@ -156,7 +165,10 @@ class _AreaPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_AreaPainter old) =>
-      old.progress != progress || old.points != points || old.maxY != maxY;
+      old.progress != progress ||
+      old.points != points ||
+      old.maxY != maxY ||
+      old.textScaler != textScaler;
 }
 
 /// A ring split into [values] (fractions of 1), each in [colors].
@@ -176,7 +188,10 @@ class DonutChart extends StatelessWidget {
   Widget build(BuildContext context) {
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
-      duration: const Duration(milliseconds: 900),
+      duration:
+          AppMotion.reduced(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 900),
       curve: Curves.easeOutCubic,
       builder:
           (context, progress, _) => CustomPaint(

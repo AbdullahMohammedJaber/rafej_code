@@ -7,6 +7,7 @@ import 'package:rafeg/core/data/response/json_read.dart';
 import 'package:rafeg/core/data/response/subscription/subscription_models.dart';
 import 'package:rafeg/core/user_case_state/user_case_state.dart';
 import 'package:rafeg/managment/shared/submit_cubit.dart';
+import 'package:rafeg/util/animation/app_animations.dart';
 import 'package:rafeg/util/constants/app_colors.dart';
 import 'package:rafeg/util/constants/app_text_styles.dart';
 import 'package:rafeg/util/route.dart';
@@ -192,7 +193,13 @@ class _PaymentPageState extends State<PaymentPage> with WidgetsBindingObserver {
         title: 'subscription.payment.title'.tr(),
         body: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 40, 20, 24),
-          child: _content(context),
+          // Each stage cross-fades into the next.
+          child: AppStateSwitcher(
+            child: KeyedSubtree(
+              key: ValueKey(_stage),
+              child: _content(context),
+            ),
+          ),
         ),
       ),
     );
@@ -322,18 +329,21 @@ class _Result extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return StaggeredColumn(
       crossAxisAlignment: CrossAxisAlignment.stretch,
+      offsetY: 14,
       children: [
         Center(
-          child: Container(
-            width: 84,
-            height: 84,
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.1),
-              shape: BoxShape.circle,
+          child: _PopIn(
+            child: Container(
+              width: 84,
+              height: 84,
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.1),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, size: 40, color: color),
             ),
-            child: Icon(icon, size: 40, color: color),
           ),
         ),
         const SizedBox(height: 18),
@@ -367,6 +377,26 @@ class _Result extends StatelessWidget {
         const SizedBox(height: 28),
         ...actions,
       ],
+    );
+  }
+}
+
+/// Pops the result icon in with a springy zoom.
+class _PopIn extends StatelessWidget {
+  final Widget child;
+
+  const _PopIn({required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0.4, end: 1),
+      duration: AppMotion.reduced(context) ? Duration.zero : AppMotion.slow,
+      curve: AppMotion.emphasized,
+      builder:
+          (context, scale, child) =>
+              Transform.scale(scale: scale, child: child),
+      child: child,
     );
   }
 }

@@ -315,6 +315,7 @@
       "location_failed": "Couldn't get your current location; set it on the map",
       "map_title": "Branch location",
       "map_hint": "Move the map or tap a spot to put the pin on the branch",
+      "map_unavailable": "The map can't be shown on this device. Use the my-location button to set the branch at your current position.",
       "map_confirm": "Confirm location"
     },
     "working_hours": {

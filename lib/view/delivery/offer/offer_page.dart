@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:rafeg/core/data/response/driver/driver_models.dart';
 import 'package:rafeg/managment/driver/driver_cubit.dart';
+import 'package:rafeg/util/animation/app_animations.dart';
 import 'package:rafeg/util/api_format.dart';
 import 'package:rafeg/util/constants/app_colors.dart';
 import 'package:rafeg/util/constants/app_text_styles.dart';
@@ -183,9 +184,12 @@ class _OfferSheetState extends State<_OfferSheet> {
       top: false,
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(18, 10, 18, 18),
-        child: Column(
+        // Rebuilt every tick: the entrance plays once (each part keeps its
+        // wrapper), so only the countdown moves after that.
+        child: StaggeredColumn(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
+          offsetY: 18,
           children: [
             const SheetHandle(),
             const SizedBox(height: 14),
@@ -198,10 +202,12 @@ class _OfferSheetState extends State<_OfferSheet> {
                     color: AppColors.secondary.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(14),
                   ),
-                  child: const Icon(
-                    LucideIcons.bell,
-                    size: 18,
-                    color: AppColors.secondary,
+                  child: const Wiggle(
+                    child: Icon(
+                      LucideIcons.bell,
+                      size: 18,
+                      color: AppColors.secondary,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -410,36 +416,40 @@ class _Countdown extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = seconds <= 10 ? AppColors.redDeep : AppColors.primary;
-    return SizedBox(
-      width: 48,
-      height: 48,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          DecoratedBox(
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.06),
-              shape: BoxShape.circle,
-            ),
-          ),
-          CircularProgressIndicator(
-            value: progress,
-            strokeWidth: 3,
-            backgroundColor: color.withValues(alpha: 0.15),
-            color: color,
-          ),
-          Center(
-            child: Text(
-              'driver.offer.seconds_short'.tr(args: ['$seconds']),
-              style: AppTextStyles.cairo(
-                11,
-                weight: FontWeight.w700,
-                color: color,
+    final urgent = seconds <= 10;
+    final color = urgent ? AppColors.redDeep : AppColors.primary;
+    return Pulse(
+      active: urgent,
+      child: SizedBox(
+        width: 48,
+        height: 48,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.06),
+                shape: BoxShape.circle,
               ),
             ),
-          ),
-        ],
+            CircularProgressIndicator(
+              value: progress,
+              strokeWidth: 3,
+              backgroundColor: color.withValues(alpha: 0.15),
+              color: color,
+            ),
+            Center(
+              child: Text(
+                'driver.offer.seconds_short'.tr(args: ['$seconds']),
+                style: AppTextStyles.cairo(
+                  11,
+                  weight: FontWeight.w700,
+                  color: color,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

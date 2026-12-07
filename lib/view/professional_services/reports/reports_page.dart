@@ -237,15 +237,18 @@ class _PeriodSwitch extends StatelessWidget {
                             : Colors.transparent,
                     borderRadius: BorderRadius.circular(18.4),
                   ),
-                  child: Text(
-                    'dashboard.reports.periods.${period.name}'.tr(),
-                    maxLines: 1,
-                    style: AppTextStyles.cairo(
-                      10.5,
-                      weight: FontWeight.w700,
-                      color:
-                          period == value ? AppColors.white : AppColors.muted,
-                      lineHeight: 14.72,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      'dashboard.reports.periods.${period.name}'.tr(),
+                      maxLines: 1,
+                      style: AppTextStyles.cairo(
+                        10.5,
+                        weight: FontWeight.w700,
+                        color:
+                            period == value ? AppColors.white : AppColors.muted,
+                        lineHeight: 14.72,
+                      ),
                     ),
                   ),
                 ),

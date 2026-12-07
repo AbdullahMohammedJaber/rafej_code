@@ -231,7 +231,7 @@ class _NavItem extends StatelessWidget {
     return Pressable(
       onTap: onTap,
       child: SizedBox(
-        width: 60,
+        width: 76,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -250,13 +250,18 @@ class _NavItem extends StatelessWidget {
               child: Icon(tab.icon, size: 16.56, color: color),
             ),
             const SizedBox(height: 1.84),
-            Text(
-              'driver.tabs.${tab.name}'.tr(),
-              style: AppTextStyles.cairo(
-                8.28,
-                weight: FontWeight.w600,
-                color: color,
-                lineHeight: 12.4,
+            // One line: a long label (e.g. in English) shrinks to fit.
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                'driver.tabs.${tab.name}'.tr(),
+                maxLines: 1,
+                style: AppTextStyles.cairo(
+                  8.28,
+                  weight: FontWeight.w600,
+                  color: color,
+                  lineHeight: 12.4,
+                ),
               ),
             ),
           ],

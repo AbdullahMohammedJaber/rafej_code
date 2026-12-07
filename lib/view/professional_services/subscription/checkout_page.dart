@@ -10,6 +10,7 @@ import 'package:rafeg/core/user_case_state/user_case_state.dart';
 import 'package:rafeg/managment/shared/data_cubit.dart';
 import 'package:rafeg/managment/shared/list_cubit.dart';
 import 'package:rafeg/managment/shared/submit_cubit.dart';
+import 'package:rafeg/util/animation/app_animations.dart';
 import 'package:rafeg/util/constants/app_colors.dart';
 import 'package:rafeg/util/constants/app_text_styles.dart';
 import 'package:rafeg/util/message_flash.dart';
@@ -122,50 +123,64 @@ class _CheckoutPageState extends State<CheckoutPage> {
                     24 + MediaQuery.paddingOf(context).bottom,
                   ),
                   children: [
-                    SubscriptionSection(
-                      icon: LucideIcons.crown,
-                      title: widget.plan.name.of(lang),
-                      children: [
-                        InfoRow(
-                          icon: LucideIcons.repeat,
-                          label: 'subscription.period_label'.tr(),
-                          value: periodLabel(context, widget.price),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    DashField(
-                      label: 'subscription.checkout.code'.tr(),
-                      optional: true,
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: DashTextInput(
-                              controller: _codeController,
-                              hint: 'subscription.checkout.code_hint'.tr(),
-                              icon: LucideIcons.ticket,
-                              textDirection: TextDirection.ltr,
-                              inputFormatters: [
-                                LengthLimitingTextInputFormatter(30),
+                    for (final (index, child)
+                        in <Widget>[
+                          SubscriptionSection(
+                            icon: LucideIcons.crown,
+                            title: widget.plan.name.of(lang),
+                            children: [
+                              InfoRow(
+                                icon: LucideIcons.repeat,
+                                label: 'subscription.period_label'.tr(),
+                                value: periodLabel(context, widget.price),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          DashField(
+                            label: 'subscription.checkout.code'.tr(),
+                            optional: true,
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: DashTextInput(
+                                    controller: _codeController,
+                                    hint:
+                                        'subscription.checkout.code_hint'.tr(),
+                                    icon: LucideIcons.ticket,
+                                    textDirection: TextDirection.ltr,
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(30),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                SizedBox(
+                                  width: 90,
+                                  child: OutlineAction(
+                                    icon: LucideIcons.check,
+                                    label: 'subscription.checkout.apply'.tr(),
+                                    onTap: _applyCode,
+                                  ),
+                                ),
                               ],
                             ),
                           ),
-                          const SizedBox(width: 8),
-                          SizedBox(
-                            width: 90,
-                            child: OutlineAction(
-                              icon: LucideIcons.check,
-                              label: 'subscription.checkout.apply'.tr(),
-                              onTap: _applyCode,
-                            ),
+                          const SizedBox(height: 12),
+                          BlocBuilder<_QuoteCubit, DataState<QuoteModel>>(
+                            builder:
+                                (context, state) => AppStateSwitcher(
+                                  child: _summary(context, state),
+                                ),
                           ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    BlocBuilder<_QuoteCubit, DataState<QuoteModel>>(
-                      builder: (context, state) => _summary(context, state),
-                    ),
+                        ].indexed)
+                      child is SizedBox
+                          ? child
+                          : FadeSlideIn.staggered(
+                            index: index,
+                            offsetY: 16,
+                            child: child,
+                          ),
                   ],
                 ),
               ),
@@ -179,6 +194,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
     if (quote == null) {
       if (state.status == ListStatus.failed) {
         return Column(
+          key: const ValueKey('failed'),
           children: [
             DashNotice(state.message, color: AppColors.redDeep),
             TextButton.icon(
@@ -191,12 +207,14 @@ class _CheckoutPageState extends State<CheckoutPage> {
         );
       }
       return const Padding(
+        key: ValueKey('loading'),
         padding: EdgeInsets.all(30),
         child: Center(child: AppLoader.page()),
       );
     }
     final loading = state.status == ListStatus.loading;
     return Column(
+      key: const ValueKey('quote'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SubscriptionSection(

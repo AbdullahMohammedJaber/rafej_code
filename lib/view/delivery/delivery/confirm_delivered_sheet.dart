@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:rafeg/util/animation/app_animations.dart';
 import 'package:rafeg/core/data/response/driver/driver_models.dart';
 import 'package:rafeg/util/constants/app_colors.dart';
 import 'package:rafeg/util/constants/app_text_styles.dart';
@@ -34,7 +35,8 @@ class _ConfirmSheet extends StatelessWidget {
       top: false,
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(18, 10, 18, 18),
-        child: Column(
+        child: StaggeredColumn(
+          offsetY: 16,
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

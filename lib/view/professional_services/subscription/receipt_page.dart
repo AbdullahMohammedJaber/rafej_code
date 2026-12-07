@@ -6,6 +6,7 @@ import 'package:rafeg/core/data/response/json_read.dart';
 import 'package:rafeg/core/data/response/subscription/subscription_models.dart';
 import 'package:rafeg/core/user_case_state/user_case_state.dart';
 import 'package:rafeg/managment/shared/data_cubit.dart';
+import 'package:rafeg/util/animation/app_animations.dart';
 import 'package:rafeg/util/constants/app_colors.dart';
 import 'package:rafeg/util/constants/app_text_styles.dart';
 import 'package:rafeg/view/professional_services/subscription/widgets/subscription_widgets.dart';
@@ -109,43 +110,51 @@ class _ReceiptView extends StatelessWidget {
       children: [
         // Two cards per row, as on the dashboard.
         for (var i = 0; i < cards.length; i += 2) ...[
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(child: cards[i]),
-                const SizedBox(width: 12),
-                Expanded(
-                  child:
-                      i + 1 < cards.length
-                          ? cards[i + 1]
-                          : const SizedBox.shrink(),
-                ),
-              ],
+          FadeSlideIn.staggered(
+            index: i ~/ 2,
+            offsetY: 16,
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: cards[i]),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child:
+                        i + 1 < cards.length
+                            ? cards[i + 1]
+                            : const SizedBox.shrink(),
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 12),
         ],
         if (!receipt.description.isEmpty || receipt.lines.isNotEmpty)
-          SubscriptionSection(
-            icon: LucideIcons.fileText,
-            title: 'subscription.receipt.details'.tr(),
-            children: [
-              if (!receipt.description.isEmpty)
-                Text(
-                  receipt.description.of(lang),
-                  style: AppTextStyles.cairo(12.5, color: AppColors.muted),
-                ),
-              for (final line in receipt.lines)
-                InfoRow(
-                  icon: LucideIcons.dot,
-                  label: line.name.of(lang),
-                  value:
-                      line.amount == null
-                          ? null
-                          : DashFormat.money(line.amount!),
-                ),
-            ],
+          FadeSlideIn.staggered(
+            index: (cards.length + 1) ~/ 2,
+            offsetY: 16,
+            child: SubscriptionSection(
+              icon: LucideIcons.fileText,
+              title: 'subscription.receipt.details'.tr(),
+              children: [
+                if (!receipt.description.isEmpty)
+                  Text(
+                    receipt.description.of(lang),
+                    style: AppTextStyles.cairo(12.5, color: AppColors.muted),
+                  ),
+                for (final line in receipt.lines)
+                  InfoRow(
+                    icon: LucideIcons.dot,
+                    label: line.name.of(lang),
+                    value:
+                        line.amount == null
+                            ? null
+                            : DashFormat.money(line.amount!),
+                  ),
+              ],
+            ),
           ),
       ],
     );

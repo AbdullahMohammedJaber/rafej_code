@@ -571,3 +571,133 @@ class _FloatingMotionState extends State<FloatingMotion>
     );
   }
 }
+
+/// Wiggles its child (rotates it back and forth) in short bursts, to draw the
+/// eye to something that needs action now (e.g. a new offer's bell).
+class Wiggle extends StatefulWidget {
+  final Widget child;
+
+  /// Largest tilt, in turns (0.03 ≈ 11°).
+  final double angle;
+
+  /// One burst plus the pause after it.
+  final Duration period;
+
+  const Wiggle({
+    super.key,
+    required this.child,
+    this.angle = 0.03,
+    this.period = const Duration(milliseconds: 1600),
+  });
+
+  @override
+  State<Wiggle> createState() => _WiggleState();
+}
+
+class _WiggleState extends State<Wiggle> with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: widget.period,
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (AppMotion.reduced(context)) {
+      _controller.stop();
+      _controller.value = 0;
+    } else if (!_controller.isAnimating) {
+      _controller.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _controller,
+      child: widget.child,
+      builder: (context, child) {
+        // The first 40% of the period shakes (fading out), the rest rests.
+        final t = _controller.value / 0.4;
+        final turns =
+            t >= 1 ? 0.0 : math.sin(t * math.pi * 6) * widget.angle * (1 - t);
+        return RotationTransition(
+          turns: AlwaysStoppedAnimation(turns),
+          child: child,
+        );
+      },
+    );
+  }
+}
+
+/// Gently grows and shrinks its child while [active], like a heartbeat, for
+/// something urgent (e.g. a countdown's last seconds). Rests when inactive.
+class Pulse extends StatefulWidget {
+  final Widget child;
+  final bool active;
+  final double scale;
+  final Duration period;
+
+  const Pulse({
+    super.key,
+    required this.child,
+    this.active = true,
+    this.scale = 1.08,
+    this.period = const Duration(milliseconds: 900),
+  });
+
+  @override
+  State<Pulse> createState() => _PulseState();
+}
+
+class _PulseState extends State<Pulse> with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: widget.period,
+  );
+  late final Animation<double> _curve = CurvedAnimation(
+    parent: _controller,
+    curve: Curves.easeInOut,
+  );
+
+  void _sync() {
+    if (widget.active && !AppMotion.reduced(context)) {
+      if (!_controller.isAnimating) _controller.repeat(reverse: true);
+    } else {
+      _controller.stop();
+      _controller.animateTo(0, duration: AppMotion.fast);
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _sync();
+  }
+
+  @override
+  void didUpdateWidget(Pulse oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.active != widget.active) _sync();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ScaleTransition(
+      scale: Tween<double>(begin: 1, end: widget.scale).animate(_curve),
+      child: widget.child,
+    );
+  }
+}
